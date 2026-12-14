@@ -54,6 +54,7 @@
       justify-content: center;
       gap: 15px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .level-tab {
@@ -81,7 +82,7 @@
 
     .level-badge {
       display: inline-block;
-      background: var(--secondary);
+      background: var(--accent-dark);
       color: white;
       font-family: var(--font-header);
       padding: 5px 15px;
@@ -90,7 +91,7 @@
       font-weight: 800;
       text-transform: uppercase;
       margin-bottom: 10px;
-      box-shadow: 0 4px 0 var(--secondary-dark);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
     }
 
     h1 {
@@ -327,12 +328,13 @@
   <div class="container">
     
     <div class="level-controls">
-      <button class="level-tab active" id="btn-basic">Basic Level</button>
-      <button class="level-tab" id="btn-inter">Intermediate Level</button>
+      <button class="level-tab active" id="btn-easy">Easy</button>
+      <button class="level-tab" id="btn-mid">Mid</button>
+      <button class="level-tab" id="btn-difficult">Difficult</button>
     </div>
 
     <div class="header">
-      <div class="level-badge" id="badge-display">Level 1: Beginner</div>
+      <div class="level-badge" id="badge-display">Level 1: Easy</div>
       <h1 id="main-title">Speaking Test 2026</h1>
     </div>
     
@@ -386,6 +388,59 @@
   </div>
 
   <script>
+    // Easier sentences using the exact same vocabulary for the EASY level
+    let easyVocabDB = [
+      { word: "mystery", sentence: "This book is a fun _____ about a lost cat." },
+      { word: "invention", sentence: "The car is a great _____ that helps us travel." },
+      { word: "inventor", sentence: "The _____ made a new robot in his room." },
+      { word: "leader", sentence: "Our team _____ is very kind and helpful." },
+      { word: "curious", sentence: "The _____ boy asked many questions in class." },
+      { word: "strange", sentence: "We saw a _____ light in the night sky." },
+      { word: "satellite", sentence: "A _____ flies in space and takes photos of Earth." },
+      { word: "ancient", sentence: "We saw an _____ wall that is very old." },
+      { word: "wealth", sentence: "The rich king shared his _____ with the town." },
+      { word: "correction", sentence: "I made a _____ to fix my spelling mistake." },
+      { word: "advance", sentence: "Phones _____ and get better every year." },
+      { word: "imagine", sentence: "Close your eyes and _____ a sunny day." },
+      { word: "fascinate", sentence: "Space and stars _____ me very much." },
+      { word: "society", sentence: "We all live and work together in our _____." },
+      { word: "regret", sentence: "I _____ going to bed so late last night." },
+      { word: "logos", sentence: "Many big shops have colorful _____ on their bags." },
+      { word: "recognize", sentence: "I can _____ my dog by his loud bark." },
+      { word: "behave", sentence: "Please _____ well when we are at the dinner table." },
+      { word: "influence", sentence: "Good friends can _____ you to study hard." },
+      { word: "unique", sentence: "Every person is _____ and special." },
+      { word: "affect", sentence: "Rain can _____ our plan to play outside." },
+      { word: "attention", sentence: "Please pay _____ to the teacher." },
+      { word: "calm", sentence: "The sea is very _____ and quiet today." },
+      { word: "consumers", sentence: "_____ like to buy things when they are on sale." },
+      { word: "trust", sentence: "I _____ my best friend with my secrets." },
+      { word: "emotion", sentence: "Happy is a good _____ to feel." },
+      { word: "luxurious", sentence: "They slept in a _____ room with a big bed." },
+      { word: "funeral", sentence: "People were very sad at the _____ yesterday." },
+      { word: "suggest", sentence: "I _____ we eat pizza for lunch today." },
+      { word: "brand", sentence: "This shoe _____ is very famous." },
+      { word: "fortune", sentence: "She made a _____ by selling her art." },
+      { word: "strict", sentence: "My dad is _____ about doing homework on time." },
+      { word: "researchers", sentence: "_____ study animals to learn how they live." },
+      { word: "communities", sentence: "People in small _____ often know all their neighbors." },
+      { word: "showed off", sentence: "He _____ his new watch to his friends." },
+      { word: "adults", sentence: "Kids must go with _____ to see that movie." },
+      { word: "anonymous", sentence: "The note had no name, so it was _____." },
+      { word: "platform", sentence: "I watch funny videos on this online _____." },
+      { word: "honest", sentence: "An _____ person always tells the truth." },
+      { word: "popular", sentence: "This song is very _____ at our school." },
+      { word: "generation", sentence: "My grandparents' _____ did not have smartphones." },
+      { word: "hurtful", sentence: "Please do not say _____ words to others." },
+      { word: "culture", sentence: "Music and food are part of our _____." },
+      { word: "entertainment", sentence: "Watching TV is my favorite _____." },
+      { word: "features", sentence: "My new phone has cool _____ like a fast camera." },
+      { word: "freedom", sentence: "Birds have the _____ to fly in the sky." },
+      { word: "competitor", sentence: "He ran fast to beat his _____ in the race." },
+      { word: "access", sentence: "You need a key to _____ this room." }
+    ];
+
+    // Standard vocabulary DB used for MID and DIFFICULT levels
     let vocabDB = [
       { word: "mystery", sentence: "The detective worked all night to solve the _____ of the missing key." },
       { word: "invention", sentence: "The telephone was an amazing _____ that changed communication." },
@@ -433,13 +488,25 @@
       { word: "entertainment", sentence: "Movies and games are my favorite forms of _____." },
       { word: "features", sentence: "This phone has many new _____, such as a better camera." },
       { word: "freedom", sentence: "Birds enjoy the _____ to fly wherever they like." },
-      { word: "generation", sentence: "My grandmother's _____ grew up without the internet." },
       { word: "competitor", sentence: "The runner passed her main _____ near the finish line." },
-      { word: "access", sentence: "Students need a password to _____ the school network." },
+      { word: "access", sentence: "Students need a password to _____ the school network." }
     ];
 
     const readingDB = {
-      basic: [
+      // Brand new EASY reading: same length as Mid, but simpler everyday vocabulary
+      easy: [
+        "My name is Anna. I live in a big town with my mom and dad. Every day, I get up at 7:00 AM and eat bread for breakfast. After that, I take the bus to school. My favorite class is art because I like to draw. On Sunday, I go to the park with my friends and play games.",
+        "Ben has a small dog named Milo. Milo is very happy and loves to run in the yard. Yesterday, Ben threw a red ball, and Milo ran fast to get it. They played outside for two hours. When they went back home, Milo was very tired and went to sleep on his bed.",
+        "Taiwan is a very nice island. It is known for its fun night markets and good street food. Many people go to see Taipei 101, which is a very tall building in the city. The weather is warm most of the year, but it rains a lot in the hot summer months.",
+        "Every Sunday, my family goes to the food shop near our house. We buy fresh apples, green beans, and fish. After we shop, we eat lunch at a small noodle shop. I love being with my family and eating good food together on the weekend.",
+        "Last summer, I went to the sea with my best friends. We made sand houses and swam in the blue water. The water was cool and felt very nice. At night, we sat on the sand, saw the sun go down, and took many photos. It was a very fun day.",
+        "I like to read books in my free time. My favorite books are fun stories about animals and kids. Last week, I read a short book about a boy who found a lost dog. I was very happy when the boy brought the dog back to its home at the end.",
+        "My school has a big book room with many stories. I often go there after class to sit and read. The room is very quiet, and it has soft chairs. I like to read books about space and animals. It helps me learn new things and have fun.",
+        "In the morning, I usually eat eggs and drink milk for breakfast. After that, I wash my face and put on my school clothes. I put my books and lunch in my bag. Then, I walk to the bus stop and wait for the big yellow bus to take me to school.",
+        "On school breaks, I like to go to my grandma and grandpa's house. They live in a quiet, small town. I help them water the plants and listen to their fun stories. They tell me about when they were young. I love spending time with them and talking together."
+      ],
+      // Old BASIC is now MID
+      mid: [
         "My name is Sarah. I live in a big city with my family. Every morning, I wake up at 7:00 AM and eat toast for breakfast. After breakfast, I take the bus to school. My favorite subject is English because I like learning new words. On weekends, I usually go to the park with my friends and we play soccer.",
         "Tom has a pet dog named Max. Max is very energetic and loves to run outside. Yesterday, Tom threw a ball, and Max ran very fast to catch it. They played in the garden for two hours. When they went back inside, Max was very tired and fell asleep on the rug.",
         "Taiwan is a beautiful island. It is famous for its night markets and delicious street food. Many tourists visit Taipei 101, which used to be the tallest building in the world. The weather is usually warm, but it rains a lot during the summer.",
@@ -450,7 +517,8 @@
         "In the morning, I usually have cereal and milk for breakfast. After that, I brush my teeth and get dressed for school. I pack my bag with books and lunch. Then, I walk to the bus stop and wait for the bus to take me to school.",
         "During the holidays, I like to visit my grandparents. They live in a small village. I help them in the garden and listen to their stories. They tell me about their childhood and how life was different back then. I enjoy spending time with them and learning from their experiences."
       ],
-      intermediate: [
+      // Old INTERMEDIATE is now DIFFICULT
+      difficult: [
         "The Tortoise and the Hare: A proud hare often laughs at a tortoise because he moves slowly. One day, the tortoise asks him to race. The hare knows he is fast, so he runs far ahead and stops to sleep. When he wakes up, the tortoise has kept walking at the same steady speed and has already crossed the finish line. The story teaches that steady effort can beat careless pride.",
         "The Boy Who Cried Wolf: A bored shepherd boy wants some fun, so he shouts that a wolf is attacking his sheep. The scared villagers run to help him. He plays this trick many times. Then a real wolf comes, but the villagers do not believe his cries because they think he is lying again. The sad ending shows that people may not believe a liar, even when he finally tells the truth.",
         "The Lion and the Mouse: A strong lion catches a tiny mouse but lets it go when the mouse promises to help him someday. Later, the lion gets trapped in a hunter's net. The thankful mouse hears his loud cries, runs to him, and chews through the thick ropes until the lion is free. The story shows that kindness is never wasted and that even a small person can help a strong one.",
@@ -465,7 +533,211 @@
     };
 
     const speakingDB = {
-      basic: [
+      // Brand new EASY speaking: Comparatives, Superlatives, Would you rather, What do you prefer, 1st/2nd/3rd Conditionals, Used to
+      easy: [
+        {
+          name: "Comparatives",
+          scenarios: [
+            {
+              situation: "Which is better, cats or dogs? Why?",
+              template: "I think <strong>[cats/dogs]</strong> are <strong>[adjective + -er / more + adjective]</strong> than <strong>[cats/dogs]</strong> because <strong>[reason]</strong>.",
+              answer: "I think dogs are friendlier than cats because they love to play with people."
+            },
+            {
+              situation: "Is summer hotter or colder than winter in your city?",
+              template: "Summer is much <strong>[hotter/colder]</strong> than winter, and it is also <strong>[comparative adjective]</strong>.",
+              answer: "Summer is much hotter than winter, and it is also rainier."
+            },
+            {
+              situation: "Which is more fun, watching movies at home or at the theater?",
+              template: "Watching movies <strong>[at home / at the theater]</strong> is <strong>[more fun / more comfortable]</strong> than <strong>[other option]</strong> because <strong>[reason]</strong>.",
+              answer: "Watching movies at the theater is more exciting than at home because the screen is bigger."
+            },
+            {
+              situation: "Is English easier or harder than Math for you?",
+              template: "For me, <strong>[English/Math]</strong> is <strong>[easier/harder]</strong> than <strong>[other subject]</strong> because <strong>[reason]</strong>.",
+              answer: "For me, English is easier than Math because I like speaking and learning new words."
+            }
+          ]
+        },
+        {
+          name: "Superlatives",
+          scenarios: [
+            {
+              situation: "What is the best movie you have ever seen?",
+              template: "The best movie I have ever seen is <strong>[movie name]</strong> because it is the <strong>[most + adjective / adjective + -est]</strong>.",
+              answer: "The best movie I have ever seen is Spider-Man because it is the most exciting."
+            },
+            {
+              situation: "Who is the funniest person in your family or class?",
+              template: "The funniest person I know is <strong>[person]</strong> because <strong>[he/she]</strong> always <strong>[action]</strong>.",
+              answer: "The funniest person I know is my brother because he always tells great jokes."
+            },
+            {
+              situation: "What is the most delicious food in your country?",
+              template: "I think <strong>[food]</strong> is the most delicious food because it is <strong>[adjective]</strong>.",
+              answer: "I think beef noodle soup is the most delicious food because it is warm and tasty."
+            },
+            {
+              situation: "What is the hardest subject at your school?",
+              template: "The hardest subject for me is <strong>[subject]</strong> because <strong>[reason]</strong>.",
+              answer: "The hardest subject for me is science because there are too many things to remember."
+            }
+          ]
+        },
+        {
+          name: "Would You Rather",
+          scenarios: [
+            {
+              situation: "Would you rather be able to fly or be invisible?",
+              template: "I would rather <strong>[choice]</strong> because I could <strong>[action]</strong>.",
+              answer: "I would rather be able to fly because I could travel anywhere without traffic."
+            },
+            {
+              situation: "Would you rather eat pizza every day or ice cream every day?",
+              template: "I would rather eat <strong>[food]</strong> every day because <strong>[reason]</strong>.",
+              answer: "I would rather eat pizza every day because there are many different toppings."
+            },
+            {
+              situation: "Would you rather live in the mountains or by the beach?",
+              template: "I would rather live <strong>[place]</strong> because I love <strong>[activity/thing]</strong>.",
+              answer: "I would rather live by the beach because I love swimming in the sea."
+            },
+            {
+              situation: "Would you rather have no homework for a year or get a new phone?",
+              template: "I would rather <strong>[choice]</strong> because <strong>[reason]</strong>.",
+              answer: "I would rather have no homework for a year because I would have more free time."
+            }
+          ]
+        },
+        {
+          name: "What Do You Prefer",
+          scenarios: [
+            {
+              situation: "What do you prefer, tea or coffee?",
+              template: "I prefer <strong>[tea/coffee]</strong> to <strong>[other drink]</strong> because it tastes <strong>[adjective]</strong>.",
+              answer: "I prefer tea to coffee because it tastes sweeter and helps me relax."
+            },
+            {
+              situation: "What do you prefer doing on weekends, staying home or going out?",
+              template: "On weekends, I prefer <strong>[verb-ing]</strong> because <strong>[reason]</strong>.",
+              answer: "On weekends, I prefer staying home because I can rest and play video games."
+            },
+            {
+              situation: "What do you prefer, morning or night?",
+              template: "I prefer <strong>[morning/night]</strong> because I feel more <strong>[adjective]</strong>.",
+              answer: "I prefer night because it is quiet and I feel more relaxed."
+            },
+            {
+              situation: "What do you prefer, playing sports or playing video games?",
+              template: "I prefer playing <strong>[choice]</strong> because it is <strong>[adjective]</strong>.",
+              answer: "I prefer playing sports because it is fun and keeps me healthy."
+            }
+          ]
+        },
+        {
+          name: "First Conditional (Real Future)",
+          scenarios: [
+            {
+              situation: "What will you do if it rains this weekend?",
+              template: "If it rains this weekend, I will <strong>[verb]</strong> <strong>[details]</strong>.",
+              answer: "If it rains this weekend, I will stay home and watch movies."
+            },
+            {
+              situation: "What will happen if you don't study for your next test?",
+              template: "If I don't study for my test, I will <strong>[verb]</strong> <strong>[result]</strong>.",
+              answer: "If I don't study for my test, I will get a bad grade."
+            },
+            {
+              situation: "What will you do if you finish your homework early today?",
+              template: "If I finish my homework early, I will <strong>[verb]</strong> <strong>[activity]</strong>.",
+              answer: "If I finish my homework early, I will play basketball with my friends."
+            },
+            {
+              situation: "What will you eat if you feel hungry tonight?",
+              template: "If I feel hungry tonight, I will eat <strong>[food]</strong>.",
+              answer: "If I feel hungry tonight, I will eat some instant noodles."
+            }
+          ]
+        },
+        {
+          name: "Second Conditional (Imaginary)",
+          scenarios: [
+            {
+              situation: "If you had a million dollars, what would you like to do?",
+              template: "If I had a million dollars, I would <strong>[verb]</strong> <strong>[details]</strong>.",
+              answer: "If I had a million dollars, I would buy a big house for my family and travel the world."
+            },
+            {
+              situation: "If you could visit any country right now, where would you go?",
+              template: "If I could visit any country, I would go to <strong>[country]</strong> because <strong>[reason]</strong>.",
+              answer: "If I could visit any country, I would go to Japan because I love sushi and anime."
+            },
+            {
+              situation: "If you met a famous celebrity, what would you say?",
+              template: "If I met <strong>[celebrity]</strong>, I would say <strong>[words]</strong> and ask for a photo.",
+              answer: "If I met Taylor Swift, I would say I love her music and ask for a photo."
+            },
+            {
+              situation: "If you could have any superpower, what would you choose?",
+              template: "If I could have any superpower, I would choose <strong>[superpower]</strong> so I could <strong>[action]</strong>.",
+              answer: "If I could have any superpower, I would choose teleportation so I could never be late for school."
+            }
+          ]
+        },
+        {
+          name: "Third Conditional (Past Regrets / What If)",
+          scenarios: [
+            {
+              situation: "Think of a time you were late. What would have happened if you had woken up earlier?",
+              template: "Hint: <strong>If I had + [past participle], I would have + [past participle]...</strong>",
+              answer: "If I had woken up earlier, I would have caught the bus on time."
+            },
+            {
+              situation: "Think of a difficult test. How would you have felt if you had studied more?",
+              template: "Hint: <strong>If I had studied more, I would have + [past participle]...</strong>",
+              answer: "If I had studied more, I would have gotten a much better score and felt proud."
+            },
+            {
+              situation: "What would you have done yesterday if you had had no school?",
+              template: "Hint: <strong>If I had had no school, I would have + [past participle]...</strong>",
+              answer: "If I had had no school yesterday, I would have slept until noon and played games."
+            },
+            {
+              situation: "What would have happened if you had forgotten your umbrella on a rainy day?",
+              template: "Hint: <strong>If I had forgotten my umbrella, I would have + [past participle]...</strong>",
+              answer: "If I had forgotten my umbrella, I would have gotten completely wet on my way home."
+            }
+          ]
+        },
+        {
+          name: "Used To (Past Habits)",
+          scenarios: [
+            {
+              situation: "What did you use to enjoy when you were a kid that you no longer like?",
+              template: "When I was a kid, I used to enjoy <strong>[activity/thing]</strong>, but now I don't like it because <strong>[reason]</strong>.",
+              answer: "When I was a kid, I used to enjoy watching cartoons every morning, but now I think they are too childish."
+            },
+            {
+              situation: "What games did you use to play when you were younger?",
+              template: "When I was younger, I used to play <strong>[game]</strong> with my <strong>[who]</strong>.",
+              answer: "When I was younger, I used to play hide-and-seek with my cousins at the park."
+            },
+            {
+              situation: "What food did you use to hate, but now you like?",
+              template: "I used to hate <strong>[food]</strong>, but now I like it because <strong>[reason]</strong>.",
+              answer: "I used to hate broccoli, but now I like it because it is healthy and crunchy."
+            },
+            {
+              situation: "What did you use to do after school in elementary school?",
+              template: "In elementary school, I used to <strong>[verb]</strong> after school every day.",
+              answer: "In elementary school, I used to ride my bike around my neighborhood after school."
+            }
+          ]
+        }
+      ],
+      // Old BASIC is now MID
+      mid: [
         { 
           name: "Introductions & Personal Info", 
           scenarios: [ 
@@ -575,7 +847,8 @@
           ] 
         }
       ],
-      intermediate: [
+      // Old INTERMEDIATE is now DIFFICULT
+      difficult: [
         { 
           name: "Travel & Adventure", 
           scenarios: [ 
@@ -700,7 +973,7 @@
       ]
     };
 
-    let currentLevel = 'basic';
+    let currentLevel = 'easy';
     let currentPhase = 1;
     let draggedItem = null;
     const GRID_SIZE = 48;
@@ -722,14 +995,15 @@
     async function init() {
       await loadExternalVocabulary();
       
-      document.getElementById('btn-basic').addEventListener('click', () => setLevel('basic'));
-      document.getElementById('btn-inter').addEventListener('click', () => setLevel('intermediate'));
+      document.getElementById('btn-easy').addEventListener('click', () => setLevel('easy'));
+      document.getElementById('btn-mid').addEventListener('click', () => setLevel('mid'));
+      document.getElementById('btn-difficult').addEventListener('click', () => setLevel('difficult'));
       nextPhaseBtn.addEventListener('click', handleNextPhase);
       
       document.getElementById('answer-btn').addEventListener('click', toggleAnswer);
       document.getElementById('spin-btn').addEventListener('click', handleSpinAgain);
 
-      setLevel('basic');
+      setLevel('easy');
     }
 
     async function loadExternalVocabulary() {
@@ -762,19 +1036,26 @@
 
     function setLevel(level) {
       currentLevel = level;
-      const btnBasic = document.getElementById('btn-basic');
-      const btnInter = document.getElementById('btn-inter');
+      const btnEasy = document.getElementById('btn-easy');
+      const btnMid = document.getElementById('btn-mid');
+      const btnDiff = document.getElementById('btn-difficult');
       const badgeDisplay = document.getElementById('badge-display');
+
+      btnEasy.classList.remove('active');
+      btnMid.classList.remove('active');
+      btnDiff.classList.remove('active');
       
-      if (level === 'basic') {
-        btnBasic.classList.add('active');
-        btnInter.classList.remove('active');
-        badgeDisplay.textContent = "Level 1: Beginner";
+      if (level === 'easy') {
+        btnEasy.classList.add('active');
+        badgeDisplay.textContent = "Level 1: Easy";
+        badgeDisplay.style.background = "var(--accent-dark)";
+      } else if (level === 'mid') {
+        btnMid.classList.add('active');
+        badgeDisplay.textContent = "Level 2: Mid";
         badgeDisplay.style.background = "var(--secondary)";
       } else {
-        btnInter.classList.add('active');
-        btnBasic.classList.remove('active');
-        badgeDisplay.textContent = "Level 2: Intermediate";
+        btnDiff.classList.add('active');
+        badgeDisplay.textContent = "Level 3: Difficult";
         badgeDisplay.style.background = "var(--primary-dark)";
       }
 
@@ -804,7 +1085,8 @@
     }
 
     function generatePhase1Data() {
-      const shuffled = [...vocabDB].sort(() => 0.5 - Math.random());
+      const sourceDB = currentLevel === 'easy' ? easyVocabDB : vocabDB;
+      const shuffled = [...sourceDB].sort(() => 0.5 - Math.random());
       const selectedQuestions = shuffled.slice(0, 4);
       const distractors = shuffled.slice(4, 6).map(q => q.word);
       
@@ -937,7 +1219,7 @@
       const formulaContainer = document.getElementById('formula-container');
       const guidelinesContainer = document.getElementById('guidelines-container');
 
-      if (currentLevel === 'basic') {
+      if (currentLevel === 'easy' || currentLevel === 'mid') {
         guidelinesContainer.classList.add('hidden');
         formulaContainer.classList.remove('hidden');
         document.getElementById('formula-text').innerHTML = currentSpeakingTask.template; 
@@ -986,10 +1268,9 @@
     }
 
     function toggleAnswer() {
-  const box = document.getElementById('answer-box');
-  box.classList.toggle('hidden');
-}
-
+      const box = document.getElementById('answer-box');
+      box.classList.toggle('hidden');
+    }
 
     function handleSpinAgain() {
       generatePhase3Data();
